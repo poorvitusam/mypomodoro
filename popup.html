@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MyPomodoro</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="popup">
+
+<div class="app-wrapper">
+
+  <!-- Header -->
+  <header class="app-header">
+    <h1 class="app-title">🍵 MyPomodoro</h1>
+  </header>
+
+  <!-- Theme selector -->
+  <div class="card">
+    <div class="section-label">Drink theme</div>
+    <div id="theme-selector"><!-- populated by JS --></div>
+  </div>
+
+  <!-- Preset selector -->
+  <div class="card">
+    <div class="section-label">Work / Break (min)</div>
+    <div id="preset-selector"><!-- populated by JS --></div>
+  </div>
+
+  <!-- Drink animation -->
+  <div class="card glass-section">
+    <span id="phase-badge" class="phase-badge"></span>
+    <div id="glass-container"><!-- SVG injected by JS --></div>
+  </div>
+
+  <!-- Timer display -->
+  <div class="card timer-section">
+    <div id="timer-display">00:00</div>
+    <div id="status-text">Ready</div>
+    <div id="session-count">Sessions: 0</div>
+  </div>
+
+  <!-- Controls -->
+  <div class="card controls">
+    <button id="btn-start-pause" class="btn-primary">▶ Start</button>
+    <button id="btn-reset" class="btn-secondary">↺ Reset</button>
+  </div>
+
+  <div class="footer-row">
+    <button id="btn-mute" class="btn-mute">🎵 Mute Jazz</button>
+  </div>
+
+</div>
+
+<div id="phase-notice" role="status" aria-live="polite"></div>
+
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
