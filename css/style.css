@@ -1,0 +1,401 @@
+/* ============================================================
+   MyPomodoro — Main Stylesheet
+   ============================================================ */
+
+/* --- CSS Custom Properties (overridden by JS for theme colors) --- */
+:root {
+  --theme-text:   #2e7d32;
+  --theme-accent: #4caf50;
+  --theme-bg:     linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+
+  --card-bg:      rgba(255, 255, 255, 0.75);
+  --shadow:       0 8px 32px rgba(0, 0, 0, 0.10);
+  --radius:       18px;
+  --radius-sm:    10px;
+  --transition:   0.3s ease;
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--theme-bg);
+  min-height: 100vh;
+  color: #333;
+  transition: background var(--transition);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- App Layout --- */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 24px 16px 40px;
+}
+
+/* --- Header --- */
+.app-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.app-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--theme-text);
+  letter-spacing: -0.5px;
+  transition: color var(--transition);
+}
+
+.app-subtitle {
+  font-size: 0.875rem;
+  color: #888;
+  margin-top: 4px;
+}
+
+/* --- Card --- */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  width: 100%;
+  max-width: 480px;
+  margin-bottom: 16px;
+}
+
+/* --- Preset Selector --- */
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #999;
+  margin-bottom: 10px;
+}
+
+#preset-selector {
+  display: flex;
+  gap: 10px;
+}
+
+.preset-btn {
+  flex: 1;
+  padding: 10px 8px;
+  border: 2px solid #ddd;
+  border-radius: var(--radius-sm);
+  background: white;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), transform 0.15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.preset-btn:hover:not(:disabled) {
+  border-color: var(--theme-accent);
+  transform: translateY(-2px);
+}
+
+.preset-btn.active {
+  border-color: var(--theme-accent);
+  background: color-mix(in srgb, var(--theme-accent) 12%, white);
+}
+
+.preset-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.preset-label {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--theme-text);
+}
+
+.preset-hint {
+  font-size: 0.65rem;
+  color: #aaa;
+}
+
+/* --- Theme Selector --- */
+#theme-selector {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.theme-btn {
+  flex: 1;
+  min-width: 100px;
+  padding: 10px 12px;
+  border: 2px solid #ddd;
+  border-radius: var(--radius-sm);
+  background: white;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: border-color var(--transition), background var(--transition), transform 0.15s;
+  white-space: nowrap;
+}
+
+.theme-btn:hover {
+  border-color: var(--theme-accent);
+  transform: translateY(-2px);
+}
+
+.theme-btn.active {
+  border-color: var(--theme-accent);
+  background: color-mix(in srgb, var(--theme-accent) 12%, white);
+  color: var(--theme-text);
+}
+
+/* --- Glass Animation Container --- */
+.glass-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 24px;
+}
+
+#glass-container {
+  position: relative;
+  width: 160px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drink-svg {
+  width: 140px;
+  height: 190px;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.12));
+  overflow: visible;
+}
+
+/* Smooth liquid level transitions (SVG geometry properties are animatable in modern browsers) */
+.liquid-fill {
+  transition: y 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+              height 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.foam-layer {
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Phase Badge --- */
+.phase-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 12px;
+  min-width: 70px;
+  text-align: center;
+  transition: background var(--transition), color var(--transition);
+}
+
+.phase-badge.work {
+  background: color-mix(in srgb, var(--theme-accent) 20%, white);
+  color: var(--theme-text);
+  border: 1.5px solid var(--theme-accent);
+}
+
+.phase-badge.break {
+  background: #e3f2fd;
+  color: #1565c0;
+  border: 1.5px solid #90caf9;
+}
+
+/* --- Timer Display --- */
+.timer-section {
+  text-align: center;
+  padding: 8px 24px 20px;
+}
+
+#timer-display {
+  font-size: 4rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -2px;
+  color: var(--theme-text);
+  transition: color var(--transition);
+  line-height: 1;
+}
+
+#status-text {
+  font-size: 0.9rem;
+  color: #888;
+  margin-top: 8px;
+}
+
+#session-count {
+  font-size: 0.75rem;
+  color: #bbb;
+  margin-top: 6px;
+}
+
+/* --- Control Buttons --- */
+.controls {
+  display: flex;
+  gap: 12px;
+  padding: 0 24px 16px;
+  justify-content: center;
+}
+
+.btn-primary {
+  flex: 1;
+  max-width: 200px;
+  padding: 14px 24px;
+  background: var(--theme-accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition), transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.btn-secondary {
+  padding: 14px 20px;
+  background: white;
+  color: #666;
+  border: 2px solid #ddd;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), transform 0.15s;
+}
+
+.btn-secondary:hover {
+  border-color: #aaa;
+  color: #333;
+  transform: translateY(-2px);
+}
+
+/* --- Mute Button --- */
+.footer-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-mute {
+  padding: 8px 18px;
+  background: rgba(255,255,255,0.8);
+  color: #555;
+  border: 1.5px solid #ddd;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.btn-mute:hover {
+  background: white;
+  border-color: #aaa;
+}
+
+.btn-mute.muted {
+  background: #ffeaea;
+  border-color: #ffaaaa;
+  color: #c0392b;
+}
+
+/* --- Phase Notice (break complete) --- */
+#phase-notice {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: rgba(30, 30, 30, 0.9);
+  color: white;
+  padding: 14px 24px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 9999;
+}
+
+#phase-notice.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* --- Divider --- */
+.divider {
+  height: 1px;
+  background: rgba(0,0,0,0.06);
+  margin: 4px 0;
+}
+
+/* ============================================================
+   Popup (Chrome Extension) — compact variant
+   ============================================================ */
+body.popup {
+  min-height: 0;
+  width: 340px;
+}
+
+body.popup .app-wrapper {
+  padding: 16px 12px 20px;
+  min-height: 0;
+}
+
+body.popup .app-title { font-size: 1.4rem; }
+
+body.popup .card { padding: 14px 16px; }
+
+body.popup #glass-container {
+  width: 110px;
+  height: 150px;
+}
+
+body.popup .drink-svg {
+  width: 100px;
+  height: 140px;
+}
+
+body.popup #timer-display { font-size: 2.8rem; }
+
+body.popup .btn-primary  { padding: 11px 18px; font-size: 0.9rem; }
+body.popup .btn-secondary { padding: 11px 14px; font-size: 0.9rem; }
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+  .app-title { font-size: 1.6rem; }
+  #preset-selector { flex-wrap: wrap; }
+  .preset-btn { min-width: 80px; }
+}
